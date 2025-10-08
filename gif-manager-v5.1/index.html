@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestor de GIFs - Offline</title>
+
+        <link rel="stylesheet" href="estilos/style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>🎬 Gestor de GIFs</h1>
+            <div class="info-badge">📱 Funciona offline • 💾 Se guarda automáticamente • 📁 Con grupos</div>
+
+            <div class="upload-section">
+                <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <h3>Toca para subir un GIF o Video</h3>
+                    <p>GIF, MP4, WEBM, MOV • o arrastra y suelta aquí</p>
+                    <input type="file" id="fileInput" accept="image/gif,video/mp4,video/webm,video/quicktime" multiple>
+                </div>
+            
+                <div class="name-input-container" id="nameInputContainer">
+                    <div id="conversionStatus" style="display:none; padding: 10px; background: #fff3cd; border-radius: 8px; margin-bottom: 10px; text-align: center; color: #856404;"></div>
+                    <img id="previewImg" class="preview-img" style="display:none;">
+                    <video id="previewVideo" class="preview-img" style="display:none;" controls muted loop></video>
+                    <input type="text" id="gifName" placeholder="Escribe el nombre del GIF...">
+                
+                    <div id="videoControls" style="display:none; margin-bottom: 10px; padding: 15px; background: #f8f9ff; border-radius: 8px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #667eea;">⚙️ Calidad del GIF:</label>
+                        <select id="gifQuality" style="width: 100%; padding: 8px; border: 2px solid #667eea; border-radius: 5px;">
+                            <option value="low">Baja (archivo pequeño, más rápido)</option>
+                            <option value="medium" selected>Media (balanceado)</option>
+                            <option value="high">Alta (mejor calidad, más lento)</option>
+                        </select>
+                        <p style="margin-top: 8px; font-size: 0.85em; color: #666;">El video se convertirá a GIF al guardar</p>
+                    </div>
+                
+                    <select id="groupSelect">
+                        <option value="">Sin grupo</option>
+                    </select>
+                
+                    <div class="group-input-row">
+                        <input type="text" id="newGroupName" placeholder="O crea un nuevo grupo...">
+                        <button onclick="addNewGroup()">➕ Crear</button>
+                    </div>
+                
+                    <button class="btn" onclick="saveGif()" id="saveButton">💾 Guardar GIF</button>
+                </div>
+            </div>
+
+            <div class="backup-section">
+                <button class="backup-btn" onclick="exportData()">📤 Exportar Backup</button>
+                <button class="backup-btn import" onclick="document.getElementById('importFile').click()">📥 Importar Backup</button>
+                <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+            </div>
+
+            <div class="search-section">
+                <input type="text" class="search-box" id="searchBox" placeholder="🔍 Buscar GIFs por nombre..." onkeyup="searchGifs()">
+
+                <div class="groups-filter" id="groupsFilter"></div>
+            
+                <div class="stats" id="stats">0 GIFs guardados</div>
+            </div>
+
+            <div class="gallery" id="gallery"></div>
+            <div class="no-results" id="noResults" style="display:none;">No se encontraron GIFs 😔</div>
+        </div>
+
+        <div class="modal" id="modal" onclick="closeModal()">
+            <span class="modal-close">&times;</span>
+            <img id="modalImg" src="" alt="">
+        </div>
+
+        <div class="move-modal" id="moveModal">
+            <div class="move-modal-content">
+                <h3>📁 Mover GIF a otro grupo</h3>
+                <p style="margin-bottom: 15px; color: #666;">Selecciona el nuevo grupo para "<strong id="gifNameToMove"></strong>"</p>
+                <select id="moveGroupSelect">
+                    <option value="">Sin grupo</option>
+                </select>
+                <div class="move-modal-buttons">
+                    <button class="cancel-move" onclick="closeMoveModal()">Cancelar</button>
+                    <button class="confirm-move" onclick="confirmMoveGif()">Mover</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="scripts/gif.js"></script>
+        <script src="scripts/script.js"></script>
+    </body>
+</html>
